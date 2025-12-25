@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "AWS - Secure API with Cognito JWT",
+    "description": "Postman collection used in the article 'Securing Serverless APIs with Amazon Cognito and API Gateway JWT Authorizers'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cognito Authentication",
+      "item": [
+        {
+          "name": "Cognito - InitiateAuth (USER_PASSWORD_AUTH)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-amz-json-1.1"
+              },
+              {
+                "key": "X-Amz-Target",
+                "value": "AWSCognitoIdentityProviderService.InitiateAuth"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"AuthFlow\": \"USER_PASSWORD_AUTH\",\n  \"ClientId\": \"<CLIENT_ID>\",\n  \"AuthParameters\": {\n    \"USERNAME\": \"<USERNAME>\",\n    \"PASSWORD\": \"<PASSWORD>\"\n  }\n}"
+            },
+            "url": {
+              "raw": "https://cognito-idp.us-east-1.amazonaws.com",
+              "protocol": "https",
+              "host": [
+                "cognito-idp",
+                "us-east-1",
+                "amazonaws",
+                "com"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Secure API - Authorization Tests",
+      "item": [
+        {
+          "name": "Secure API - No Token (401 Expected)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{api_url}}",
+              "host": [
+                "{{api_url}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Secure API - Invalid Token (401 Expected)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid-token"
+              }
+            ],
+            "url": {
+              "raw": "{{api_url}}",
+              "host": [
+                "{{api_url}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Secure API - Valid ID Token (200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{id_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{api_url}}",
+              "host": [
+                "{{api_url}}"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
